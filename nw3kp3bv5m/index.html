@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Gillian&#x27;s Boxing Road</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow road down a ring-canvas ground. Each level opens with a fight-card band
+   (big round number), then its skills snake left and right as press-down medallions. */
+:root{
+  --bg:#EDF1F6; --surface:#FFFFFF; --ink:#131A26; --muted:#596377; --line:#D3DAE4;
+  --accent:#FF6632; --accent-ink:#BF4119; --accent-deep:#C9471C; --on-accent:#FFFFFF;
+  --locked:#CDD4DE; --locked-deep:#AEB7C4; --locked-ink:#6F7A8E;
+  --gold:#E3A11B; --gold-deep:#A8740B; --gold-soft:#FBF0D6;
+  --scrim:rgba(10,16,28,.45); --shadow:rgba(10,16,28,.18);
+  --f-display:"Anton","Impact","Arial Narrow Bold",sans-serif;
+  --f-label:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1522; --surface:#162033; --ink:#EDF1F7; --muted:#9AA6BA; --line:#27334B;
+  --accent:#FF6632; --accent-ink:#FF9068; --accent-deep:#B5421A; --on-accent:#FFFFFF;
+  --locked:#27344B; --locked-deep:#1A2537; --locked-ink:#7B89A2;
+  --gold:#F0B43A; --gold-deep:#A3700C; --gold-soft:#2E2A1E;
+  --scrim:rgba(0,0,0,.6); --shadow:rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1522; --surface:#162033; --ink:#EDF1F7; --muted:#9AA6BA; --line:#27334B;
+  --accent:#FF6632; --accent-ink:#FF9068; --accent-deep:#B5421A; --on-accent:#FFFFFF;
+  --locked:#27344B; --locked-deep:#1A2537; --locked-ink:#7B89A2;
+  --gold:#F0B43A; --gold-deep:#A3700C; --gold-soft:#2E2A1E;
+  --scrim:rgba(0,0,0,.6); --shadow:rgba(0,0,0,.5); color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+.lbl{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+
+/* top */
+.top{display:grid;gap:12px;padding-block:6px 4px}
+.brand{font-size:12.5px;color:var(--accent-ink)}
+.name{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,12vw,58px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.where{font-family:var(--f-label);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0}
+.where b{color:var(--ink);font-weight:700}
+.example{font-size:13.5px;background:var(--gold-soft);border:1px dashed var(--gold);border-radius:10px;padding:8px 12px;margin:0}
+.road{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}
+.road i{display:block;height:100%}
+.road .d{background:var(--accent)}
+.road .w{background:color-mix(in srgb,var(--accent) 38%,var(--line))}
+.roadkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.roadkey span{display:inline-flex;align-items:center;gap:6px}
+.roadkey i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.roadkey b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-label);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:8px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);line-height:1.1}
+button.chip{cursor:pointer}
+.chip.go{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.chip:focus-visible,.node:focus-visible,.sh-close:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+/* level band */
+.level{margin-top:30px}
+.band{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px 15px;display:grid;gap:7px}
+.bignum{position:absolute;right:12px;top:-14px;font-family:var(--f-display);font-size:104px;line-height:1;color:var(--line);pointer-events:none;user-select:none}
+.band>*:not(.bignum){position:relative}
+.band .eyebrow{font-size:12.5px;color:var(--accent-ink)}
+.band h2{font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.01em;max-width:82%;text-wrap:balance}
+.band .meta{color:var(--muted);font-size:13.5px;margin:0}
+.lvline{display:flex;align-items:center;gap:10px}
+.lvbar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.lvbar i{display:block;height:100%;background:var(--accent)}
+.lvcount{font-family:var(--f-label);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.level.passed .eyebrow{color:var(--gold-deep)}
+.level.passed .lvbar i{background:var(--gold)}
+.lockline{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13.5px;margin:0}
+.lockline svg{width:15px;height:15px;flex:none;fill:currentColor}
+.level.locked .band h2,.level.camp .band h2{color:var(--muted)}
+
+/* road of medallions */
+.path{position:relative;padding-block:22px 4px}
+.row{position:relative;height:106px}
+.row.t{height:122px}
+.row.nx{margin-top:20px}
+.node{position:absolute;top:14px;left:calc(50% + var(--x) - 34px);width:68px;height:62px;border:0;border-radius:50%;padding:0;
+  background:var(--fill);box-shadow:0 6px 0 var(--shade);color:var(--glyph);display:grid;place-items:center;cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent}
+.node:active{transform:translateY(4px);box-shadow:0 2px 0 var(--shade)}
+.node .num{font-family:var(--f-display);font-size:27px;line-height:1}
+.node svg{width:30px;height:30px}
+.s-done{--fill:var(--c);--shade:color-mix(in srgb,var(--c) 62%,#000);--glyph:var(--on-accent)}
+.s-work{--fill:color-mix(in srgb,var(--c) 22%,var(--surface));--shade:color-mix(in srgb,var(--c) 48%,var(--surface));--glyph:var(--c)}
+.s-next{--fill:var(--surface);--shade:var(--accent-deep);--glyph:var(--accent-ink);border:4px solid var(--accent)}
+.s-lock{--fill:var(--locked);--shade:var(--locked-deep);--glyph:var(--locked-ink)}
+.s-pass{--fill:var(--gold);--shade:var(--gold-deep);--glyph:var(--on-accent)}
+.node.test{width:86px;height:72px;border-radius:24px;left:calc(50% - 43px)}
+.node.test svg{width:36px;height:36px}
+.s-next::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid var(--accent);opacity:0;animation:halo 2s ease-out infinite}
+.node.test.s-next::after{border-radius:30px}
+@keyframes halo{0%{opacity:.55;transform:scale(.85)}100%{opacity:0;transform:scale(1.18)}}
+.ring{position:absolute;top:3px;left:calc(50% + var(--x) - 45px);width:90px;height:90px;pointer-events:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .tr{stroke:var(--line)}
+.ring .pr{stroke:var(--c)}
+.bubble{position:absolute;top:-24px;left:calc(50% + var(--x));transform:translateX(-50%);background:var(--accent);color:var(--on-accent);
+  font-size:13px;padding:6px 11px 5px;border-radius:9px;white-space:nowrap;animation:bob 1.7s ease-in-out infinite;pointer-events:none;z-index:2}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--accent)}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+.tag{position:absolute;top:19px;display:grid;gap:3px;align-content:start}
+.tag.left{left:0;right:calc(50% - var(--x) + 48px);text-align:right;justify-items:end}
+.tag.right{right:0;left:calc(50% + var(--x) + 48px);text-align:left;justify-items:start}
+.row.t .tag{top:20px}
+.tag b{font-family:var(--f-label);font-weight:700;font-size:17px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.tag span{color:var(--muted);font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.tag.dim b{color:var(--muted)}
+.stars{display:flex;gap:2px;margin-top:2px}
+.stars svg{width:14px;height:14px}
+.stars .on{fill:var(--gold)}
+.stars .off{fill:var(--line)}
+
+/* how stars work */
+.legend{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+.legend h3{font-family:var(--f-label);font-weight:700;font-size:18px;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.legend ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.legend li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:14px}
+.legend li .stars{margin:0}
+.foot{margin:16px 2px 0;color:var(--muted);font-size:12.5px}
+
+/* detail sheet */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:520px;margin:0 auto;background:var(--surface);border-radius:22px 22px 0 0;
+  box-shadow:0 -12px 40px var(--shadow);display:grid;gap:10px;
+  padding:22px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+  animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .eyebrow{font-size:12.5px;color:var(--accent-ink)}
+.sheet h3{font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.sh-sub{margin:-2px 0 0;color:var(--muted);font-size:15px}
+.sh-score{display:flex;align-items:center;gap:10px;font-family:var(--f-label);font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.sh-score .stars svg{width:22px;height:22px}
+.sh-mean{margin:0;font-size:16px}
+.sh-date{margin:0;color:var(--muted);font-size:13.5px}
+.sh-note{margin:2px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:15px}
+.sh-note b{display:block;font-family:var(--f-label);font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.sh-close{justify-self:stretch;margin-top:6px;border:0;border-radius:14px;padding:13px;background:var(--accent);color:var(--on-accent);font-family:var(--f-label);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 var(--accent-deep)}
+
+/* picture mode (the image texted after a lesson) */
+.snap .chips button{pointer-events:none}
+.snapfoot{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+@media (prefers-reduced-motion: reduce){.bubble,.s-next::after,.sheet{animation:none}.s-next::after{opacity:.35}.node{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden></div>
+<script>
+const D = {"client": {"name": "Gillian", "example": false, "lessons": null, "path": {}}, "ladder": {"levels": [{"n": 1, "id": "spar", "title": "Spar ready", "lessons": "8", "weeks_1x": "8", "weeks_2x": "4", "test": "Spar-ready check", "skills": [{"id": "stance", "label": "Stance, weight distribution & guard", "color": "#1D9E75"}, {"id": "steps", "label": "Advance, retreat & lateral step", "color": "#1D9E75"}, {"id": "jab", "label": "Jab mechanics — extension, snap, return", "color": "#7F77DD"}, {"id": "cross", "label": "Cross mechanics — hip rotation, shoulder", "color": "#7F77DD"}, {"id": "one-two", "label": "1–2 timing & rhythm", "color": "#185FA5"}, {"id": "slips", "label": "Inside slip & outside slip", "color": "#D85A30"}, {"id": "bob-weave", "label": "Bob & weave under straight shots", "color": "#D85A30"}, {"id": "parry-guard", "label": "Parry jab & high guard vs overhand", "color": "#D85A30"}]}, {"n": 2, "id": "untrained", "title": "Dominate untrained fighters", "lessons": "12", "weeks_1x": "12", "weeks_2x": "6", "test": "Level 2 test", "skills": [{"id": "lead-hook", "label": "Lead hook — mechanics & timing", "color": "#7F77DD"}, {"id": "t-step", "label": "T-step — creating angles off the back foot", "color": "#1D9E75"}, {"id": "jab-range", "label": "Jab as rangefinder & range keeper", "color": "#185FA5"}, {"id": "jab-feint", "label": "Jab feint to draw reaction", "color": "#BA7517"}, {"id": "pull-counter", "label": "Pull-counter timing off opponent jab", "color": "#D85A30"}, {"id": "check-hook", "label": "Check hook — stop charging opponent", "color": "#D85A30"}, {"id": "inside", "label": "Inside fighting — frames, short uppercut, body work", "color": "#7F77DD"}, {"id": "rhythm", "label": "Basic rhythm — vary tempo, don't load up", "color": "#185FA5"}]}, {"n": 3, "id": "novice", "title": "Dominate trained novice fighters", "lessons": "20", "weeks_1x": "20", "weeks_2x": "10", "test": "Level 3 test", "skills": [{"id": "cut-ring", "label": "Circle in/out, cut off ring", "color": "#1D9E75"}, {"id": "tells", "label": "Identify opponent tell signs & habits", "color": "#185FA5"}, {"id": "break-rhythm", "label": "Rhythm disruption — double jab, stutter step", "color": "#185FA5"}, {"id": "draw-jab", "label": "Draw jab with pull-counter cross", "color": "#BA7517"}, {"id": "punch-pick", "label": "Punch selection — match punch to opening", "color": "#D85A30"}, {"id": "liver-shot", "label": "Liver shot setup — body jab to drop hands, hook to liver", "color": "#D85A30"}, {"id": "jab-types", "label": "All jab varieties — pawing, stiff, body, double, check", "color": "#7F77DD"}, {"id": "jab-weapon", "label": "Jab as weapon, distraction & setup simultaneously", "color": "#7F77DD"}]}, {"n": 4, "id": "amateur", "title": "Ready for amateur fight", "lessons": "24–26", "weeks_1x": "24–26", "weeks_2x": "12–13", "test": "Level 4 test", "skills": [{"id": "pace-4", "label": "4-round pace management", "color": "#1D9E75"}, {"id": "generalship", "label": "Ring generalship — control center, cut ring", "color": "#1D9E75"}, {"id": "scoring", "label": "Scoring criteria: clean punching, control, aggression, defense", "color": "#185FA5"}, {"id": "rules", "label": "Clinch, low blow & referee command etiquette", "color": "#185FA5"}, {"id": "corner", "label": "Apply corner adjustments between rounds", "color": "#BA7517"}, {"id": "switch-style", "label": "Switch between boxer, pressure & counter style", "color": "#D85A30"}, {"id": "composure", "label": "Composure after getting hit clean", "color": "#D85A30"}, {"id": "final-round", "label": "Urgency management in final round", "color": "#D85A30"}]}, {"n": 5, "id": "open", "title": "Dominate trained open-class fighters", "lessons": "28–32", "weeks_1x": "28–32", "weeks_2x": "14–16", "test": "Level 5 test", "skills": [{"id": "combo-traps", "label": "Multi-punch setup traps (3–4 combo lead-ins)", "color": "#BA7517"}, {"id": "false-rhythm", "label": "False rhythm traps — bait with pattern then break", "color": "#BA7517"}, {"id": "self-adjust", "label": "Self-adjust mid-round without corner input", "color": "#D85A30"}, {"id": "southpaw", "label": "Exploit southpaw vs orthodox angles", "color": "#D85A30"}, {"id": "style-switch", "label": "Seamless in-fight style switching", "color": "#1D9E75"}, {"id": "move-feints", "label": "Feint sequences off movement, not just hands", "color": "#7F77DD"}, {"id": "pace-distance", "label": "Control pace and distance simultaneously", "color": "#7F77DD"}, {"id": "mind-read", "label": "Read and exploit opponent mental state", "color": "#185FA5"}]}, {"n": 6, "id": "olympics", "title": "Olympic level", "lessons": "Camp+", "weeks_1x": null, "weeks_2x": null, "camp": true, "test": null, "skills": [{"id": "master-defense", "label": "Near-mastery of all defensive techniques", "color": "#888780"}, {"id": "master-offense", "label": "Near-mastery of all offensive combinations", "color": "#888780"}, {"id": "elite-timing", "label": "Elite timing — land on the way in/out", "color": "#888780"}, {"id": "four-styles", "label": "Tactical mastery across all 4 styles", "color": "#888780"}, {"id": "peak-condition", "label": "Peak conditioning for full amateur bout", "color": "#888780"}, {"id": "film-study", "label": "International opponent film study & game-planning", "color": "#888780"}]}]}, "built_at": "2026-11-25T13:53:59-06:00", "snap": false};
+(function(){
+  const L = D.ladder.levels, C = D.client, P = C.path || {}, SK = P.skills || {}, TS = P.tests || {};
+  const OFF = [0, 54, 80, 54, 0, -54, -80, -54];
+  const MEAN = ["", "You can do it slow, when you know what is coming.", "You pick the right move when your coach mixes it up.", "You do it live, with no help from your coach."];
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const score = id => { const v = SK[id]; if (v == null) return 0; if (typeof v === "number") return v; return v.score || 0; };
+  const info = id => { const v = SK[id]; return (v && typeof v === "object") ? v : {}; };
+  const fmt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); if (!m) return ""; return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}); };
+  function split(label){
+    let i = label.indexOf(" — "); if (i > 0) return [label.slice(0, i), label.slice(i + 3)];
+    i = label.indexOf(": "); if (i > 0) return [label.slice(0, i), label.slice(i + 2)];
+    i = label.indexOf(", "); if (i > 0 && label.length > 24) return [label.slice(0, i), label.slice(i + 2)];
+    return [label, ""];
+  }
+  const STAR = '<path d="M12 2.6l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 16.9l-5.6 2.9 1.1-6.2L3 9.2l6.2-.9z"/>';
+  const stars = n => '<span class="stars" aria-hidden="true">' + [1, 2, 3].map(k => '<svg viewBox="0 0 24 24" class="' + (k <= n ? "on" : "off") + '">' + STAR + "</svg>").join("") + "</span>";
+  const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19.2 7.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h1.2c.9 0 1.6.7 1.6 1.6v8.2c0 .9-.7 1.6-1.6 1.6H5.8c-.9 0-1.6-.7-1.6-1.6v-8.2c0-.9.7-1.6 1.6-1.6zm2.4 0h5.2V8a2.6 2.6 0 0 0-5.2 0z"/></svg>';
+  const CUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3.5v2.2a4.6 4.6 0 0 1-4.1 4.6A5.6 5.6 0 0 1 13.2 15v2.6H16V21H8v-3.4h2.8V15a5.6 5.6 0 0 1-3.2-3.2A4.6 4.6 0 0 1 3.5 7.2V5H7zm10 4v2.6a2.5 2.5 0 0 0 1.6-2.4V7zM7 7H5.4v.2A2.5 2.5 0 0 0 7 9.6z"/></svg>';
+
+  // where the client is
+  let cur = null;
+  for (const lv of L) { if (lv.camp) continue; if (!TS[String(lv.n)]) { cur = lv; break; } }
+  if (!cur) cur = L[L.length - 1];
+  let nextId = null;
+  if (!cur.camp) {
+    if (P.next) nextId = P.next;
+    else { const s = cur.skills.find(s => score(s.id) === 0); nextId = s ? s.id : "test"; }
+  }
+
+  const recs = [];
+  let done = 0, work = 0, total = 0;
+  const levels = L.map(lv => {
+    const passed = !!TS[String(lv.n)];
+    const status = lv.camp ? "camp" : passed ? "passed" : (lv === cur ? "current" : "locked");
+    const skills = lv.skills.map((s, i) => {
+      const sc = score(s.id);
+      let st = "lock";
+      if (status === "passed") st = "done";
+      else if (status === "current") st = sc >= 3 ? "done" : sc >= 1 ? "work" : (s.id === nextId ? "next" : "lock");
+      total++; if (st === "done") done++; else if (st === "work") work++;
+      const r = {kind: "skill", lv, i, s, sc, st, status, info: info(s.id)};
+      recs.push(r); return r;
+    });
+    let test = null;
+    if (lv.test) {
+      const st = passed ? "pass" : (status === "current" && nextId === "test") ? "next" : "lock";
+      test = {kind: "test", lv, st, status, date: TS[String(lv.n)] || ""};
+      recs.push(test);
+    }
+    const lvDone = skills.filter(r => r.st === "done").length;
+    return {lv, status, skills, test, lvDone};
+  });
+  const nextRec = recs.find(r => r.st === "next");
+
+  function nodeHTML(r, x, side, k){
+    const [t, sub] = r.kind === "test" ? [r.lv.test, r.st === "pass" ? "Passed " + fmt(r.date) : "End of level " + r.lv.n] : split(r.s.label);
+    let glyph, cls = "s-" + r.st, ring = "";
+    if (r.kind === "test") glyph = r.st === "lock" ? LOCK : CUP;
+    else if (r.st === "done") glyph = CHECK;
+    else if (r.status === "camp" || r.status === "locked") glyph = LOCK;
+    else glyph = '<span class="num">' + (r.i + 1) + "</span>";
+    if (r.kind === "skill" && r.st === "work") {
+      const c = 2 * Math.PI * 40, f = c * r.sc / 3;
+      ring = '<svg class="ring" viewBox="0 0 90 90" aria-hidden="true"><circle class="tr" cx="45" cy="45" r="40"/><circle class="pr" cx="45" cy="45" r="40" stroke-dasharray="' + f.toFixed(1) + " " + c.toFixed(1) + '"/></svg>';
+    }
+    const showStars = r.kind === "skill" && (r.status === "current" || r.status === "passed") && r.st !== "next" && r.st !== "lock";
+    const what = r.kind === "test" ? (r.st === "pass" ? "passed" : r.st === "next" ? "up next" : "not open yet")
+      : r.st === "done" ? (r.sc ? r.sc + " of 3 stars, done" : "done") : r.st === "work" ? r.sc + " of 3 stars" : r.st === "next" ? "up next" : "not open yet";
+    const color = r.kind === "skill" ? r.s.color : "var(--gold)";
+    return '<div class="row' + (r.kind === "test" ? " t" : "") + (r.st === "next" ? " nx" : "") + '" style="--x:' + x + 'px;--c:' + color + '">'
+      + ring
+      + '<button class="node ' + (r.kind === "test" ? "test " : "") + cls + '" data-k="' + k + '"' + (r.st === "next" ? ' id="nx"' : "") + ' aria-label="' + esc(t + ". " + what) + '">' + glyph + "</button>"
+      + (r.st === "next" ? '<div class="bubble lbl">' + (r.kind === "test" ? "Test time" : "Up next") + "</div>" : "")
+      + '<div class="tag ' + side + (r.st === "lock" ? " dim" : "") + '"><b>' + esc(t) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") + (showStars ? stars(r.sc) : "") + "</div></div>";
+  }
+
+  function render(){
+    const app = document.getElementById("app");
+    const snap = !!D.snap;
+    if (snap) document.documentElement.classList.add("snap");
+    const togo = total - done - work;
+    const pct = n => (100 * n / total).toFixed(2) + "%";
+    const curTitle = cur.camp ? "Olympic level" : cur.title;
+    let h = '<header class="top">'
+      + '<div class="brand lbl">Systematic Boxing · Your road</div>'
+      + '<h1 class="name">' + esc(C.name) + "</h1>"
+      + '<p class="where">Level <b>' + cur.n + "</b> of " + L.length + " · <b>" + esc(curTitle) + "</b></p>"
+      + (C.example ? '<p class="example">This is a sample map. The name and the stars are made up to show how it works.</p>' : "")
+      + '<div class="road" role="img" aria-label="' + done + " skills done, " + work + " being worked on, " + togo + ' to go"><i class="d" style="width:' + pct(done) + '"></i><i class="w" style="width:' + pct(work) + '"></i></div>'
+      + '<div class="roadkey"><span><i style="background:var(--accent)"></i><b>' + done + "</b> done</span>"
+      + '<span><i style="background:color-mix(in srgb,var(--accent) 38%,var(--line))"></i><b>' + work + "</b> working on</span>"
+      + '<span><i style="background:var(--line)"></i><b>' + togo + "</b> to go</span></div>"
+      + '<div class="chips">'
+      + (nextRec ? '<button class="chip go" type="button" id="gonext">Up next: ' + esc(nextRec.kind === "test" ? nextRec.lv.test : split(nextRec.s.label)[0]) + "</button>" : "")
+      + (C.lessons ? '<span class="chip">Lessons done: ' + C.lessons + "</span>" : "")
+      + "</div></header>";
+    let k = 0;
+    levels.forEach((m, li) => {
+      if (snap && m.lv !== cur) return;
+      const lv = m.lv, n = lv.skills.length;
+      const passedOn = TS[String(lv.n)];
+      let meta = "";
+      if (lv.camp) meta = n + " skills · after a training camp";
+      else meta = n + " skills · about " + lv.lessons + " lessons (" + lv.weeks_1x + " weeks at 1 a week, " + lv.weeks_2x + " at 2 a week)";
+      h += '<section class="level ' + m.status + '" id="level-' + lv.n + '">'
+        + '<div class="band"><span class="bignum" aria-hidden="true">' + lv.n + "</span>"
+        + '<div class="eyebrow lbl">Level ' + lv.n + (m.status === "passed" ? " · Passed" : m.status === "current" ? " · You are here" : "") + "</div>"
+        + "<h2>" + esc(lv.title) + "</h2>"
+        + '<p class="meta">' + esc(meta) + "</p>";
+      if (m.status === "current" || m.status === "passed")
+        h += '<div class="lvline"><div class="lvbar"><i style="width:' + (100 * m.lvDone / n).toFixed(1) + '%"></i></div><span class="lvcount">' + m.lvDone + " of " + n + " done</span></div>";
+      if (m.status === "passed" && passedOn) h += '<p class="lockline">' + CUP + "Passed " + esc(fmt(passedOn)) + "</p>";
+      if (m.status === "locked") h += '<p class="lockline">' + LOCK + "Opens when you pass level " + (lv.n - 1) + ".</p>";
+      if (m.status === "camp") h += '<p class="lockline">' + LOCK + "Needs a training camp.</p>";
+      h += '</div><div class="path">';
+      m.skills.forEach((r, i) => {
+        const x = OFF[i % OFF.length];
+        const side = x > 0 ? "left" : x < 0 ? "right" : (i % 8 === 0 ? "right" : "left");
+        h += nodeHTML(r, x, side, recs.indexOf(r));
+      });
+      if (m.test) h += nodeHTML(m.test, 0, "right", recs.indexOf(m.test));
+      h += "</div></section>";
+    });
+    h += '<section class="legend" aria-labelledby="lg"><h3 id="lg">How the stars work</h3><ol>'
+      + [1, 2, 3].map(s => "<li>" + stars(s) + "<span>" + MEAN[s] + "</span></li>").join("")
+      + "</ol></section>";
+    if (snap) h += '<p class="snapfoot">Tap your link to see the whole road.</p>';
+    else h += '<p class="foot">Your coach updates this map after your lessons. Last update ' + esc(fmt((D.built_at || "").slice(0, 10))) + ".</p>";
+    app.innerHTML = h;
+    if (snap) document.body.setAttribute("data-h", String(Math.ceil(document.documentElement.scrollHeight)));
+  }
+
+  const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
+  let lastFocus = null;
+  function open(r){
+    const lv = r.lv, n = lv.skills.length;
+    let h = "";
+    if (r.kind === "test") {
+      h += '<div class="eyebrow lbl">Level ' + lv.n + " · " + esc(lv.title) + "</div>"
+        + '<h3 id="sh-title">' + esc(lv.test) + "</h3>";
+      if (r.st === "pass") h += '<p class="sh-mean">You passed this level on ' + esc(fmt(r.date)) + ".</p>";
+      else if (lv.n === 1) h += '<p class="sh-mean">To pass, get 2 stars or more on every skill in this level.</p>';
+      else h += '<p class="sh-mean">Your coach runs this test at the end of the level.</p>';
+      if (r.st === "next") h += '<p class="sh-date">You are ready for it. Your coach picks the day.</p>';
+    } else {
+      const [t, sub] = split(r.s.label);
+      h += '<div class="eyebrow lbl">Level ' + lv.n + " · Skill " + (r.i + 1) + " of " + n + "</div>"
+        + '<h3 id="sh-title">' + esc(t) + "</h3>" + (sub ? '<p class="sh-sub">' + esc(sub) + "</p>" : "");
+      if (r.st === "done" || r.st === "work") {
+        if (r.sc) h += '<div class="sh-score">' + stars(r.sc) + "<span>" + r.sc + " of 3 stars</span></div>"
+          + '<p class="sh-mean">' + MEAN[r.sc] + "</p>";
+        else h += '<p class="sh-mean">Done. You passed this level.</p>';
+        if (r.st === "work") h += '<p class="sh-date">' + (r.sc === 1 ? "Next star: pick the right move when your coach mixes it up." : "Next star: do it live, with no help from your coach.") + "</p>";
+      } else if (r.st === "next") h += '<p class="sh-mean">You learn this one next.</p>';
+      else if (r.status === "current") h += '<p class="sh-mean">Your coach teaches this one soon.</p>';
+      else if (r.status === "camp") h += '<p class="sh-mean">This one needs a training camp.</p>';
+      else h += '<p class="sh-mean">This opens when you pass level ' + (lv.n - 1) + ".</p>";
+      if (r.info.date) h += '<p class="sh-date">Updated ' + esc(fmt(r.info.date)) + "</p>";
+      if (r.info.note) h += '<p class="sh-note"><b>Coach’s note</b>' + esc(r.info.note) + "</p>";
+    }
+    h += '<button class="sh-close" type="button" id="shclose">Close</button>';
+    sheet.innerHTML = h;
+    lastFocus = document.activeElement;
+    sheet.hidden = false; scrim.hidden = false;
+    document.getElementById("shclose").focus();
+  }
+  function close(){
+    sheet.hidden = true; scrim.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  render();
+  if (!D.snap) {
+    document.getElementById("app").addEventListener("click", e => {
+      const b = e.target.closest(".node");
+      if (b) { open(recs[+b.dataset.k]); return; }
+      if (e.target.closest("#gonext") && nextRec) {
+        const el = document.getElementById("nx");
+        if (el) el.scrollIntoView({block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+        setTimeout(() => open(nextRec), 350);
+      }
+    });
+    scrim.addEventListener("click", close);
+    sheet.addEventListener("click", e => { if (e.target.id === "shclose") close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) close(); });
+    if (cur.n > 1) { const el = document.getElementById("level-" + cur.n); if (el) el.scrollIntoView({block: "start"}); }
+  }
+})();
+</script>
+
+</body>
+</html>
