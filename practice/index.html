@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice Cheat Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Sister page to the Boxing Cue Sheet. One column of tools: rules, session builder, review dates, keep-or-drop quiz, three-line debrief. Blue = the page's accent, green = keep, red = drop. */
+:root {
+  --bg: #EEF0F4; --paper: #FFFFFF; --ink: #141A26; --soft: #3A4354; --line: #D6DBE4;
+  --accent: #1F4FB8; --accent-tint: #E4EBFA; --keep: #17693B; --keep-tint: #E2F2E8; --drop: #B00E28; --drop-tint: #FBEAEC;
+  --display: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
+  --body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F131B; --paper: #171C27; --ink: #ECEFF5; --soft: #C3CAD8; --line: #2A3142;
+    --accent: #7AA2FF; --accent-tint: #1A2540; --keep: #5FD08A; --keep-tint: #14291D; --drop: #FF7A8B; --drop-tint: #2A1A20; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F131B; --paper: #171C27; --ink: #ECEFF5; --soft: #C3CAD8; --line: #2A3142;
+  --accent: #7AA2FF; --accent-tint: #1A2540; --keep: #5FD08A; --keep-tint: #14291D; --drop: #FF7A8B; --drop-tint: #2A1A20; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 56px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 30px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: .01em; text-wrap: balance; margin: 0; line-height: 1.04; text-transform: uppercase; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+h1 { font-size: clamp(44px, 11vw, 84px); }
+h1 .a { color: var(--accent); }
+.lead { margin: 10px 0 0; font-size: 17px; max-width: 48ch; }
+p { margin: 0; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; border-bottom: 1px solid var(--line); }
+.jump { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { flex: none; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.jump a:hover { border-color: var(--ink); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sec { display: grid; gap: 14px; }
+.sec > header { border-left: 6px solid var(--accent); padding: 2px 0 2px 14px; }
+.sec > header h2 { font-size: clamp(30px, 7vw, 44px); }
+.sec > header p { margin-top: 6px; max-width: 56ch; }
+
+/* six rules */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; counter-reset: r; }
+.rules li { counter-increment: r; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; min-width: 0; }
+.rules h3 { font-size: clamp(20px, 4.2vw, 26px); }
+.rules h3::before { content: counter(r) "  "; color: var(--accent); white-space: pre; }
+.rules p { font-size: 15px; color: var(--ink); }
+
+/* choice chips */
+.pick { display: grid; gap: 6px; }
+.pick > span { font-size: 14px; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+
+/* session plan */
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.plan li { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.plan label { display: grid; grid-template-columns: auto 64px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; cursor: pointer; }
+.plan input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); }
+.plan .min { font-family: var(--display); font-size: 24px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.plan .min small { font-family: var(--body); font-size: 12px; font-weight: 600; color: var(--ink); display: block; margin-top: 2px; }
+.plan strong { display: block; font-size: 16px; }
+.plan .how { font-size: 15px; color: var(--ink); }
+.plan li.done strong, .plan li.done .how { text-decoration: line-through; opacity: .6; }
+.after { background: var(--accent-tint); border-radius: 6px; padding: 12px 14px; font-size: 15px; }
+.after b { color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.btn { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.btn.main { background: var(--ink); color: var(--bg); }
+.note { font-size: 14px; color: var(--ink); max-width: 62ch; }
+
+/* review dates */
+.dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.date { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; min-width: 0; }
+.date span { font-size: 13px; font-weight: 700; color: var(--ink); display: block; }
+.date b { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 4.4vw, 28px); line-height: 1.1; text-transform: uppercase; display: block; margin-top: 4px; }
+.date em { font-style: normal; font-size: 14px; color: var(--ink); display: block; margin-top: 2px; }
+
+/* keep or drop */
+.score { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: clamp(18px, 3.8vw, 22px); line-height: 1.12; }
+.card .ans { display: grid; gap: 6px; font-size: 15px; }
+.verdict { font-family: var(--display); font-size: 20px; text-transform: uppercase; }
+.card.keep { background: var(--keep-tint); border-color: var(--keep); }
+.card.keep .verdict { color: var(--keep); }
+.card.drop { background: var(--drop-tint); border-color: var(--drop); }
+.card.drop .verdict { color: var(--drop); }
+.sure { font-size: 13px; font-weight: 700; color: var(--ink); }
+.you { font-size: 13px; font-weight: 700; }
+
+/* three lines */
+.lines { display: grid; gap: 10px; }
+.lines label { display: grid; gap: 4px; font-size: 14px; font-weight: 700; }
+.lines textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; width: 100%; min-height: 58px; resize: vertical; }
+.said { font-size: 14px; font-weight: 700; color: var(--keep); }
+.foot { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 8px; font-size: 14px; color: var(--ink); max-width: 68ch; }
+
+@media (max-width: 640px) {
+  .rules, .cards { grid-template-columns: minmax(0, 1fr); }
+  .dates { grid-template-columns: minmax(0, 1fr); }
+  .plan label { grid-template-columns: auto 52px minmax(0, 1fr); gap: 10px; }
+}
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">Systematic Boxing</p>
+    <h1>How to <span class="a">practice</span></h1>
+    <p class="lead">Six rules help your practice stick between sessions. Pick what you are working on and how long you have. This page builds your practice and tells you when to come back.</p>
+  </header>
+
+  <nav class="bar" aria-label="Jump to">
+    <div class="jump">
+      <a href="#rules">The six rules</a>
+      <a href="#today">Today's session</a>
+      <a href="#back">When to come back</a>
+      <a href="#sort">Keep or drop</a>
+      <a href="#lines">Three lines after</a>
+    </div>
+  </nav>
+
+  <section class="sec" id="rules">
+    <header>
+      <h2>The six rules</h2>
+      <p>Use them for any move you learn and any cue you want to keep. A cue is a short line your coach gives you for a move. Look for yours on your cue sheet or in your lesson notes.</p>
+    </header>
+    <ol class="rules">
+      <li><h3>Pull it out of your head</h3><p>Close the cue sheet or stop the video. Do the move or say the cue from memory. Then check what you got wrong.</p></li>
+      <li><h3>Come back on other days</h3><p>Three short days beat one long day. The same gap each time works as well as gaps that keep growing.</p></li>
+      <li><h3>One thing at a time</h3><p>A new move needs your full mind. Turn your phone alerts off. Pick one focus and score it.</p></li>
+      <li><h3>Short rounds, short rests</h3><p>Short rounds with short rests usually work better than long grinding sets. Stop while your reps are still clean.</p></li>
+      <li><h3>Get a real fix</h3><p>Ask your coach what was off, why it was off, and how to fix it. Praise alone does little.</p></li>
+      <li><h3>Sleep, then try it fresh</h3><p>Sleep may help hold the skill in place. The next day, warm up the way you always do. Then try the move before you look at the sheet or a video.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="today">
+    <header>
+      <h2>Today's session</h2>
+      <p>Tap what fits. Check each step off as you go. The minutes are a rough guide.</p>
+    </header>
+    <div class="controls">
+      <div class="pick"><span id="kindLabel">I am working on</span>
+        <div class="chips" role="group" aria-labelledby="kindLabel">
+          <button class="chip" id="kind-move" data-kind="move" aria-pressed="true">A move</button>
+          <button class="chip" id="kind-cues" data-kind="cues" aria-pressed="false">My cues</button>
+        </div>
+      </div>
+      <div class="pick"><span id="timeLabel">I have</span>
+        <div class="chips" role="group" aria-labelledby="timeLabel">
+          <button class="chip" id="time-10" data-min="10" aria-pressed="false">10 min</button>
+          <button class="chip" id="time-20" data-min="20" aria-pressed="true">20 min</button>
+          <button class="chip" id="time-30" data-min="30" aria-pressed="false">30 min</button>
+          <button class="chip" id="time-45" data-min="45" aria-pressed="false">45 min</button>
+        </div>
+      </div>
+    </div>
+    <ol class="plan" id="plan"></ol>
+    <p class="after" id="afterLine"></p>
+    <div class="row">
+      <button class="btn" id="clearChecks">Clear the checks</button>
+    </div>
+  </section>
+
+  <section class="sec" id="back">
+    <header>
+      <h2>When to come back</h2>
+      <p>The first look back matters most. You lose the most in the first days.</p>
+    </header>
+    <div class="pick"><span id="needLabel">I need to keep it for</span>
+      <div class="chips" role="group" aria-labelledby="needLabel">
+        <button class="chip" id="need-default" data-need="default" aria-pressed="true">Not sure</button>
+        <button class="chip" id="need-week" data-need="week" aria-pressed="false">1 week</button>
+        <button class="chip" id="need-month" data-need="month" aria-pressed="false">1 month</button>
+        <button class="chip" id="need-quarter" data-need="quarter" aria-pressed="false">3 months</button>
+        <button class="chip" id="need-year" data-need="year" aria-pressed="false">1 year</button>
+      </div>
+    </div>
+    <div class="dates" id="dates"></div>
+    <p class="note" id="datesNote"></p>
+  </section>
+
+  <section class="sec" id="sort">
+    <header>
+      <h2>Keep or drop</h2>
+      <p>Each card is one way to practice. Guess if you should keep it or drop it. Then see what the studies say. <span class="score" id="score">0 of 14 right</span></p>
+    </header>
+    <div class="cards" id="cards"></div>
+    <div class="row"><button class="btn" id="resetCards">Start the cards over</button></div>
+  </section>
+
+  <section class="sec" id="lines">
+    <header>
+      <h2>Three lines after</h2>
+      <p>Write them right after you practice. Bring them to your next session.</p>
+    </header>
+    <div class="lines">
+      <label for="l-tried">What I tried<textarea id="l-tried" placeholder="I did whole rounds. I scored my exit step."></textarea></label>
+      <label for="l-happened">What happened<textarea id="l-happened" placeholder="I stepped out clean 6 of 10 times. I stood still when I got tired."></textarea></label>
+      <label for="l-change">What I will change next time<textarea id="l-change" placeholder="I will use shorter rounds. I will stop when the step gets slow."></textarea></label>
+    </div>
+    <div class="row">
+      <button class="btn main" id="copyLines">Copy my three lines</button>
+      <button class="btn" id="clearLines">Clear</button>
+      <span class="said" id="copied" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>These rules come from studies on how people learn. Almost all of them tested students, not boxers. One small study tested fighters for a single session. So the boxing tips are our best guess, not proof.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("practice." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("practice." + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  /* ---------- today's session ---------- */
+  var PLANS = {
+    move: {
+      steps: [
+        [0.10, "Watch one good demo. Then picture it.", "See the move done right once. Close your eyes and run it in your head a few times."],
+        [0.40, "Do the whole move. Score one thing.", "Do whole rounds, not single parts. Pick one focus, like the exit step, and count how often you get it. Work in short rounds with short rests."],
+        [0.20, "Mix it with a move you know.", "Switch back and forth in any order. It feels harder. That is fine."],
+        [0.15, "Film one round.", "Aim at the target, not at your arm. Punch through the pad."],
+        [0.15, "Watch the film. Pick one fix.", "Say what was off, why, and how you will fix it. Then write your three lines."]
+      ],
+      after: "Sleep well tonight. Tomorrow, warm up first. Then try the move before you look at the sheet or a video. That first try is a better check than how today felt."
+    },
+    cues: {
+      steps: [
+        [0.20, "Write the cues you recall.", "Keep your cue sheet closed. Write every cue from your last session that you can."],
+        [0.20, "Open your cue sheet. Check your list.", "Mark each cue you missed. The check makes the gain bigger."],
+        [0.35, "Say each missed cue. Do the move slowly.", "Say the cue out loud, then do the move with it. Go one cue at a time."],
+        [0.15, "Close the sheet. Say them all again.", "Keep going until you get each one right from memory."],
+        [0.10, "Pick your next look-back day.", "Use the dates below. Put the day in your phone."]
+      ],
+      after: "Sleep well tonight. Next time, write the cues from memory before you open the sheet."
+    }
+  };
+  var kind = store.get("kind", "move"); if (!PLANS[kind]) kind = "move";
+  var mins = store.get("mins", 20); if ([10, 20, 30, 45].indexOf(mins) < 0) mins = 20;
+  var checks = store.get("checks", {});
+
+  function split(total, steps) {
+    var out = steps.map(function (s) { return Math.max(1, Math.round(total * s[0])); });
+    var diff = total - out.reduce(function (a, b) { return a + b; }, 0);
+    var big = out.indexOf(Math.max.apply(null, out));
+    out[big] += diff;
+    return out;
+  }
+  function renderPlan() {
+    var plan = PLANS[kind], list = document.getElementById("plan"), m = split(mins, plan.steps);
+    list.textContent = "";
+    plan.steps.forEach(function (s, i) {
+      var key = kind + i, li = el("li"), lab = el("label"), box = el("input");
+      box.type = "checkbox"; box.id = "step-" + key; box.checked = !!checks[key];
+      if (box.checked) li.className = "done";
+      box.addEventListener("change", function () { checks[key] = box.checked; store.set("checks", checks); li.className = box.checked ? "done" : ""; });
+      var min = el("span", "min", String(m[i])); min.appendChild(el("small", null, "min"));
+      var txt = el("span"); txt.appendChild(el("strong", null, s[1])); txt.appendChild(el("span", "how", s[2]));
+      lab.appendChild(box); lab.appendChild(min); lab.appendChild(txt); li.appendChild(lab); list.appendChild(li);
+    });
+    document.getElementById("afterLine").textContent = plan.after;
+    document.querySelectorAll("[data-kind]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.kind === kind)); });
+    document.querySelectorAll("[data-min]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.min === mins)); });
+  }
+  document.querySelectorAll("[data-kind]").forEach(function (b) { b.addEventListener("click", function () { kind = b.dataset.kind; store.set("kind", kind); renderPlan(); }); });
+  document.querySelectorAll("[data-min]").forEach(function (b) { b.addEventListener("click", function () { mins = +b.dataset.min; store.set("mins", mins); renderPlan(); }); });
+  document.getElementById("clearChecks").addEventListener("click", function () { checks = {}; store.set("checks", checks); renderPlan(); });
+
+  /* ---------- when to come back ---------- */
+  var NEEDS = {
+    "default": { cards: [["First look back", 2, 2], ["Second", 7, 7], ["Third", 30, 30]], note: "This is a simple plan to start with. Come back in 2 days, then 1 week, then 1 month. For a new move, also try it tomorrow before you look at the sheet or a video." },
+    week:    { cards: [["First look back", 2, 3]], note: "To keep it for one week, come back in 2 to 3 days." },
+    month:   { cards: [["First look back", 3, 6]], note: "To keep it for one month, a good guess is 3 to 6 days." },
+    quarter: { cards: [["First look back", 9, 18]], note: "To keep it for three months, a good guess is 9 to 18 days." },
+    year:    { cards: [["First look back", 18, 37]], note: "To keep it for one year, come back in 18 to 37 days." }
+  };
+  var need = store.get("need", "default"); if (!NEEDS[need]) need = "default";
+  function day(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }); }
+  function renderDates() {
+    var box = document.getElementById("dates"), n = NEEDS[need]; box.textContent = "";
+    n.cards.forEach(function (c) {
+      var d = el("div", "date"); d.appendChild(el("span", null, c[0]));
+      d.appendChild(el("b", null, c[1] === c[2] ? day(c[1]) : day(c[1]) + " to " + day(c[2])));
+      d.appendChild(el("em", null, c[1] === c[2] ? "in " + c[1] + " days" : "in " + c[1] + " to " + c[2] + " days"));
+      box.appendChild(d);
+    });
+    document.getElementById("datesNote").textContent = n.note;
+    document.querySelectorAll("[data-need]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.need === need)); });
+  }
+  document.querySelectorAll("[data-need]").forEach(function (b) { b.addEventListener("click", function () { need = b.dataset.need; store.set("need", need); renderDates(); }); });
+
+  /* ---------- keep or drop ---------- */
+  var CARDS = [
+    ["Read your cue sheet over and over", "drop", "It feels good, but you forget most of it within days. Close the sheet and say the cues from memory."],
+    ["Say the cue from memory, then check the sheet", "keep", "In studies, this beat reading it again. The check made the gain much bigger."],
+    ["Save it all for one long practice day", "drop", "One long day fades fast. Three short days hold longer."],
+    ["Come back to a move on later days", "keep", "Spread-out practice beats one long day. Even gaps work as well as growing gaps."],
+    ["Count how long you practiced", "drop", "You need the hours, but they explain only a small part of why one person beats another. Score the fix, not the clock."],
+    ["Drill feet alone, then defense alone, then punches alone", "drop", "These happen at the same time in a fight, so split drills can carry over badly. Do whole rounds with one focus. A combo comes in a row, so you can drill its parts."],
+    ["Think about the target, not your arm", "keep", "It is a fair cue to try. In one small test, fighters hit a bit faster and harder with it that same day. It may not help you learn."],
+    ["Long sets with no rest", "drop", "Long sets with no break tend to make your reps worse. Use short rounds and short rests."],
+    ["Judge practice by how good it felt", "drop", "The ways that work often feel harder while you do them. Judge by your first try the next day, before you look at the sheet or a video."],
+    ["Mix your moves in any order", "keep", "It costs little to try. The gain may be small or zero."],
+    ["Picture the move in your head", "keep", "The gain is small and real. Add it to real reps. It does not replace them."],
+    ["Watch a boxing video with no pause", "drop", "You feel skilled, but you are not yet. Stop often and try the move."],
+    ["Practice only the way that fits your 'learning style'", "drop", "Studies found that this does not help. Use the six rules instead."],
+    ["Ask only if it looked good", "drop", "Praise alone does little. Ask what was off, why, and how to fix it."]
+  ];
+  var guesses = store.get("guesses", {});
+  function renderCards() {
+    var box = document.getElementById("cards"), right = 0; box.textContent = "";
+    CARDS.forEach(function (c, i) {
+      var g = guesses[i], card = el("div", "card"); card.appendChild(el("h3", null, c[0]));
+      if (!g) {
+        var chips = el("div", "chips");
+        ["keep", "drop"].forEach(function (v) {
+          var b = el("button", "chip", v === "keep" ? "Keep" : "Drop"); b.id = "card-" + i + "-" + v;
+          b.addEventListener("click", function () { guesses[i] = v; store.set("guesses", guesses); renderCards(); });
+          chips.appendChild(b);
+        });
+        card.appendChild(chips);
+      } else {
+        card.className = "card " + c[1];
+        if (g === c[1]) right++;
+        var ans = el("div", "ans");
+        ans.appendChild(el("span", "verdict", c[1] === "keep" ? "Keep it" : "Drop it"));
+        ans.appendChild(el("span", null, c[2]));
+        ans.appendChild(el("span", "you", g === c[1] ? "You got it." : "You said " + g + "."));
+        card.appendChild(ans);
+      }
+      box.appendChild(card);
+    });
+    var done = Object.keys(guesses).length;
+    document.getElementById("score").textContent = done ? right + " of " + done + " right so far" : "14 cards";
+  }
+  document.getElementById("resetCards").addEventListener("click", function () { guesses = {}; store.set("guesses", guesses); renderCards(); });
+
+  /* ---------- three lines ---------- */
+  var IDS = ["l-tried", "l-happened", "l-change"], HEADS = ["Tried", "Happened", "Change"];
+  var saved = store.get("lines", {});
+  IDS.forEach(function (id) {
+    var t = document.getElementById(id); if (saved[id]) t.value = saved[id];
+    t.addEventListener("input", function () { saved[id] = t.value; store.set("lines", saved); });
+  });
+  var said = document.getElementById("copied");
+  document.getElementById("copyLines").addEventListener("click", function () {
+    var text = IDS.map(function (id, i) { return HEADS[i] + ": " + document.getElementById(id).value.trim(); }).join("\n");
+    function ok() { said.textContent = "Copied."; setTimeout(function () { said.textContent = ""; }, 2500); }
+    function fallback() { var t = document.getElementById(IDS[0]); t.focus(); t.select(); said.textContent = "Copy did not work here. Select the text and copy it by hand."; }
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (e) { fallback(); }
+  });
+  document.getElementById("clearLines").addEventListener("click", function () {
+    IDS.forEach(function (id) { document.getElementById(id).value = ""; }); saved = {}; store.set("lines", saved); said.textContent = "";
+  });
+
+  renderPlan(); renderDates(); renderCards();
+})();
+</script>
+</body>
+</html>
